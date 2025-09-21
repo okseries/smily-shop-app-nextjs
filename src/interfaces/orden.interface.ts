@@ -74,21 +74,15 @@ export interface CrearItem {
 }
 
 // ==============================================
-// 💳 INTERFACES DE PAGO
+// 💳 INTERFACES DE PAGO (REFERENCIAS)
 // ==============================================
+// Estas interfaces se importan desde pagos.interface.ts para evitar duplicación
 
-/**
- * Interface para el detalle del pago
- * Corresponde a PagoDto en el backend
- */
-export interface PagoDetalle {
-  id: number;
-  metodoPago: MetodoPago;
-  monto: number;
-  estado: EstadoPago;
-  fechaPago: string; // ISO 8601 date string
-  numeroTransaccion: string | null;
-}
+import type { 
+  MetodoPago, 
+  EstadoPago,
+  PagoDetalle
+} from './pagos.interface';
 
 /**
  * Interface para crear un nuevo pago
@@ -194,28 +188,6 @@ export type EstadoOrden =
   | 'cancelado'
   | 'devuelto';
 
-/**
- * Métodos de pago disponibles
- */
-export type MetodoPago = 
-  | 'tarjeta'
-  | 'efectivo'
-  | 'transferencia'
-  | 'paypal'
-  | 'bizum'
-  | 'contrareembolso';
-
-/**
- * Estados del pago
- */
-export type EstadoPago = 
-  | 'pendiente'
-  | 'procesando'
-  | 'completado'
-  | 'fallido'
-  | 'cancelado'
-  | 'reembolsado';
-
 // ==============================================
 // 🎨 INTERFACES PARA UI/COMPONENTES
 // ==============================================
@@ -302,18 +274,6 @@ export const LABELS_ESTADO_ORDEN: Record<EstadoOrden, string> = {
   entregado: 'Entregado',
   cancelado: 'Cancelado',
   devuelto: 'Devuelto',
-};
-
-/**
- * Labels en español para métodos de pago
- */
-export const LABELS_METODO_PAGO: Record<MetodoPago, string> = {
-  tarjeta: 'Tarjeta de Crédito/Débito',
-  efectivo: 'Efectivo',
-  transferencia: 'Transferencia Bancaria',
-  paypal: 'PayPal',
-  bizum: 'Bizum',
-  contrareembolso: 'Contraembolso',
 };
 
 /**

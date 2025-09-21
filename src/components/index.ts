@@ -6,6 +6,8 @@ export * from './products/product-grid/ProductGridItem';
 
 export * from './orders/OrderStatus';
 
+export * from './payments';
+
 export * from './providers/Providers';
 export * from './providers/AuthProvider';
 

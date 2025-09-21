@@ -5,6 +5,9 @@
 // Órdenes
 export * from './orden.interface';
 
+// Pagos
+export * from './pagos.interface';
+
 // Producto
 export interface Producto {
   id: number;

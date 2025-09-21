@@ -72,11 +72,13 @@ export const PlaceOrder = () => {
 
       const result = await ordenService.createOrder(ordenData);
       
+      console.log('Orden creada exitosamente:', result);
+      
       // Limpiar carrito después de crear la orden exitosamente
       limpiarCarrito();
       
-      // Redirigir a la página de órdenes o a la orden específica
-      router.push('/orders');
+      // Redirigir directamente a la página de pago de la orden creada
+      router.push(`/orders/${result.id}/payment`);
       
     } catch (err: any) {
       console.error('Error al crear orden:', err);
@@ -133,7 +135,7 @@ export const PlaceOrder = () => {
 
         <p className="mb-5">
           <span className="text-xs">
-            Al hacer clic en &quot;Colocar orden&quot;, aceptas nuestros{" "}
+            Al hacer clic en &quot;Crear orden y proceder al pago&quot;, aceptas nuestros{" "}
             <a href="#" className="underline">
               términos y condiciones
             </a>{" "}
@@ -141,6 +143,7 @@ export const PlaceOrder = () => {
             <a href="#" className="underline">
               política de privacidad
             </a>
+            . Serás redirigido a la página de pago para completar tu orden.
           </span>
         </p>
 
@@ -154,7 +157,7 @@ export const PlaceOrder = () => {
             }
           )}
         >
-          {isPlacingOrder ? 'Procesando...' : 'Colocar orden'}
+          {isPlacingOrder ? 'Creando orden...' : 'Crear orden y proceder al pago 💳'}
         </button>
       </div>
     </div>

@@ -53,8 +53,11 @@ export default function PaymentPage() {
   const manejarPagoCompletado = (resultado: any) => {
     console.log('Pago completado:', resultado);
     setMostrarPago(false);
-    // Aquí podrías redirigir a una página de confirmación
-    // router.push(`/orders/${ordenId}/confirmation`);
+    
+    // Redirigir a la página de confirmación después de un breve delay
+    setTimeout(() => {
+      router.push(`/orders/${ordenId}/confirmation`);
+    }, 2000); // 2 segundos para que el usuario vea el mensaje de éxito
   };
 
   const manejarPagoFallido = (error: string) => {

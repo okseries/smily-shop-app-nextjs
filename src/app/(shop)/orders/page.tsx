@@ -93,13 +93,19 @@ export default function OrdersPage() {
                 scope="col"
                 className="text-sm font-medium text-gray-900 px-6 py-4 text-left"
               >
-                Estado
+                Estado Orden
               </th>
               <th
                 scope="col"
                 className="text-sm font-medium text-gray-900 px-6 py-4 text-left"
               >
-                Opciones
+                Estado Pago
+              </th>
+              <th
+                scope="col"
+                className="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+              >
+                Acciones
               </th>
             </tr>
           </thead>
@@ -122,19 +128,70 @@ export default function OrdersPage() {
                   {(order.estado as EstadoOrden) === 'entregado' || (order.estado as EstadoOrden) === 'confirmado' ? (
                     <>
                       <IoCardOutline className="text-green-800" />
-                      <span className="mx-2 text-green-800">{order.estado}</span>
+                      <span className="mx-2 text-green-800 capitalize">{order.estado}</span>
                     </>
                   ) : (
                     <>
                       <IoCardOutline className="text-yellow-800" />
-                      <span className="mx-2 text-yellow-800">{order.estado}</span>
+                      <span className="mx-2 text-yellow-800 capitalize">{order.estado}</span>
                     </>
                   )}
                 </td>
-                <td className="text-sm text-gray-900 font-light px-6 ">
-                  <Link href={`/orders/${order.id}`} className="hover:underline">
-                    Ver orden
-                  </Link>
+                <td className="text-sm px-6 py-4 whitespace-nowrap">
+                  {order.pago ? (
+                    <div className="flex items-center">
+                      {order.pago.estado === 'completado' ? (
+                        <>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                            ✅ Pagado
+                          </span>
+                        </>
+                      ) : order.pago.estado === 'fallido' ? (
+                        <>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                            ❌ Fallido
+                          </span>
+                        </>
+                      ) : order.pago.estado === 'pendiente' ? (
+                        <>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                            ⏳ Pendiente
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            🔄 {order.pago.estado}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                      💳 Sin pago
+                    </span>
+                  )}
+                </td>
+                <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                  <div className="flex flex-col space-y-1">
+                    <Link 
+                      href={`/orders/${order.id}`} 
+                      className="text-blue-600 hover:text-blue-800 hover:underline text-xs"
+                    >
+                      👁️ Ver detalle
+                    </Link>
+                    {(!order.pago || order.pago.estado !== 'completado') && (
+                      <Link 
+                        href={`/orders/${order.id}/payment`}
+                        className="text-green-600 hover:text-green-800 hover:underline text-xs font-medium"
+                      >
+                        💳 Pagar ahora
+                      </Link>
+                    )}
+                    {order.pago?.estado === 'completado' && (
+                      <span className="text-green-600 text-xs">✅ Completado</span>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}

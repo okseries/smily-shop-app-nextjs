@@ -8,8 +8,8 @@ export const Footer = () => {
       <Link
         href='/'
       >
-        <span className={`${ titleFont.className } antialiased font-bold `}>Teslo </span>
-        <span>| shop </span>
+        <span className={`${ titleFont.className } antialiased font-bold `}>Smily Shop </span>
+        <span>| tienda </span>
         <span>© { new Date().getFullYear() }</span>
       </Link>
 

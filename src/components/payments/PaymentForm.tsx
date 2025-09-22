@@ -9,7 +9,8 @@ import {
   LABELS_METODO_PAGO,
   LABELS_ESTADO_PAGO,
   ICONOS_METODO_PAGO,
-  COLORES_ESTADO_PAGO
+  COLORES_ESTADO_PAGO,
+  CreadorDatosPago
 } from '@/interfaces';
 import { useProcesarPago } from '@/services';
 

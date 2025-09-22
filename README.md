@@ -1,4 +1,4 @@
-# 🛍️ Teslo Shop - Frontend
+# 🛍️ Smily Shop - Frontend
 
 Frontend de tienda online desarrollado con Next.js 14, TypeScript y Tailwind CSS que consume una API REST externa desarrollada en .NET 9.
 
@@ -23,7 +23,7 @@ Frontend de tienda online desarrollado con Next.js 14, TypeScript y Tailwind CSS
 1. **Clonar el repositorio**
    ```bash
    git clone [URL_DEL_REPO]
-   cd next-teslo-shop
+   cd next-smily-shop
    ```
 
 2. **Instalar dependencias**

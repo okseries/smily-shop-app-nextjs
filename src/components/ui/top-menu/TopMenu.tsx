@@ -22,9 +22,9 @@ export const TopMenu = () => {
       <div>
         <Link href="/">
           <span className={`${titleFont.className } antialiased font-bold`}>
-            Teslo
+            Smily Shop
           </span>
-          <span> | Shop</span>
+          <span> | Tienda</span>
         </Link>
       </div>
 

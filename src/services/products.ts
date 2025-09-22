@@ -120,12 +120,26 @@ export const obtenerProductos = async (pagina: number = 1, tamanoPagina: number 
 
 export const obtenerProductosPorGenero = async (genero: string, pagina: number = 1, tamanoPagina: number = 12): Promise<ProductResponse> => {
   try {
+    console.log('🔍 obtenerProductosPorGenero - Parámetros:', { genero, pagina, tamanoPagina });
+    
     const productos = await productService.getProducts();
+    console.log('📦 Total productos obtenidos:', productos.length);
+    
+    // Debug: mostrar géneros disponibles
+    const generosDisponibles = Array.from(new Set(productos.map(p => p.generoNombre)));
+    console.log('🏷️ Géneros disponibles en la API:', generosDisponibles);
     
     // Filtrar por género
     const productosFiltrados = productos.filter(p => 
       p.generoNombre?.toLowerCase() === genero.toLowerCase()
     );
+    
+    console.log(`🎯 Productos filtrados para "${genero}":`, productosFiltrados.length);
+    console.log('📋 Productos encontrados:', productosFiltrados.map(p => ({
+      id: p.id,
+      nombre: p.nombre,
+      genero: p.generoNombre
+    })));
     
     // Simular paginación local
     const inicio = (pagina - 1) * tamanoPagina;

@@ -16,19 +16,35 @@ export const pagoService = {
   // Procesar pago de una orden
   async procesarPago(ordenId: number, datosPago: ProcesarPago): Promise<RespuestaProcesarPago> {
     try {
+      // Debug: mostrar datos que se van a enviar
+      console.log('🔍 Debug - Procesando pago:');
+      console.log('- Orden ID:', ordenId);
+      console.log('- Datos del pago:', datosPago);
+      
       // Validar datos de pago antes de enviar
       if (datosPago.datosPago && !validarDatosPago(datosPago.metodoPago, datosPago.datosPago)) {
         throw new Error('Los datos de pago no son válidos para el método seleccionado');
       }
 
       const response = await apiClient.post(`/Orden/${ordenId}/procesar-pago`, datosPago);
+      
+      console.log('✅ Respuesta exitosa del servidor:', response.data);
       return response.data;
     } catch (error: any) {
-      console.error('Error al procesar pago:', error);
+      console.error('❌ Error detallado al procesar pago:');
+      console.error('- Status:', error.response?.status);
+      console.error('- Status Text:', error.response?.statusText);
+      console.error('- Data:', error.response?.data);
+      console.error('- Headers:', error.response?.headers);
+      console.error('- Full error:', error);
       
       // Si es un error de la API, extraer el mensaje
       if (error.response?.data?.message) {
         throw new Error(error.response.data.message);
+      }
+      
+      if (error.response?.data?.error) {
+        throw new Error(error.response.data.error);
       }
       
       throw new Error(error.message || 'Error al procesar el pago');

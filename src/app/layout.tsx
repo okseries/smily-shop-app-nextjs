@@ -6,8 +6,8 @@ import { Providers, AuthProvider } from "@/components";
 
 export const metadata: Metadata = {
   title: {
-    template: "%s - Teslo | Shop",
-    default: "Home - Teslo | Shop",
+    template: "%s - Smily Shop | Tienda",
+    default: "Home - Smily Shop | Tienda",
   },
   description: "Una tienda virtual de productos",
 };

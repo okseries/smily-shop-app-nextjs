@@ -53,17 +53,24 @@ export default function GenderByPage({ params, searchParams }: Props) {
       
       // Mapeo de géneros para la API
       const genderMap: Record<string, string> = {
-        'men': 'Masculino',
-        'women': 'Femenino', 
+        'men': 'Hombre',
+        'women': 'Mujer', 
         'kid': 'Niño',
         'unisex': 'Unisex'
       };
 
-      const data = await obtenerProductosPorGenero(genderMap[gender] || gender, page, 12);
+      const generoAPI = genderMap[gender] || gender;
+      console.log('🔍 Debug - Buscando productos por género:');
+      console.log('- Género URL:', gender);
+      console.log('- Género API:', generoAPI);
+      console.log('- Página:', page);
+
+      const data = await obtenerProductosPorGenero(generoAPI, page, 12);
+      console.log('✅ Datos recibidos:', data);
       setProducts(data.productos || []);
     } catch (err) {
+      console.error('❌ Error loading products by gender:', err);
       setError('Error al cargar productos');
-      console.error('Error loading products by gender:', err);
     } finally {
       setLoading(false);
     }

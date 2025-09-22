@@ -163,7 +163,7 @@ export default function OrdersByIdPage({ params }: Props) {
                     href={`/orders/${order.id}/payment`}
                     className="block w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg text-center transition-colors"
                   >
-                    💳 Procesar Pago - {currencyFormat(order.total)}
+                    Procesar Pago - {currencyFormat(order.total)}
                   </Link>
                 </div>
                 
@@ -176,7 +176,7 @@ export default function OrdersByIdPage({ params }: Props) {
               <div className="mt-4">
                 <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                   <h3 className="font-medium text-green-800 mb-2">
-                    ✅ Pago completado
+                    Pago completado
                   </h3>
                   <p className="text-sm text-green-700">
                     Su orden ha sido pagada exitosamente y será procesada pronto.
